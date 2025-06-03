@@ -15,147 +15,121 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for enhanced styling
+# Custom CSS for minimal and professional styling
 st.markdown("""
 <style>
     /* Main container styling */
     .main > div {
-        padding-top: 2rem;
+        padding-top: 1rem;
     }
     
-    /* Custom card styling */
-    .custom-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2rem;
-        border-radius: 15px;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-        color: white;
-        margin: 1rem 0;
-        border: 1px solid rgba(255,255,255,0.2);
-    }
-    
+    /* Card styling */
     .metric-card {
-        background: linear-gradient(135deg, #ff6b6b 0%, #ffa726 100%);
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
         padding: 1.5rem;
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        color: white;
+        border-radius: 8px;
         text-align: center;
         margin: 0.5rem 0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     
     .feature-card {
-        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        background: #ffffff;
+        border: 1px solid #e9ecef;
         padding: 1.5rem;
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        color: white;
+        border-radius: 8px;
         text-align: center;
         margin: 1rem 0;
-        transition: transform 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: box-shadow 0.3s ease;
     }
     
     .feature-card:hover {
-        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     
-    /* Animated gradient background */
+    /* Header section */
     .hero-section {
-        background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-        background-size: 400% 400%;
-        animation: gradient 15s ease infinite;
-        padding: 3rem 2rem;
-        border-radius: 20px;
+        background: #6c757d;
+        padding: 2rem;
+        border-radius: 8px;
         color: white;
         text-align: center;
-        margin: 2rem 0;
-    }
-    
-    @keyframes gradient {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
+        margin: 1rem 0;
     }
     
     /* Progress bar styling */
     .progress-bar {
-        background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
-        height: 6px;
-        border-radius: 3px;
+        background: #6c757d;
+        height: 4px;
+        border-radius: 2px;
         margin: 1rem 0;
-        animation: shimmer 2s infinite;
     }
     
-    @keyframes shimmer {
-        0% { background-position: -200px 0; }
-        100% { background-position: calc(200px + 100%) 0; }
-    }
-    
-    /* Button animations */
+    /* Button styling */
     .stButton > button {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #495057;
         color: white;
         border: none;
-        border-radius: 25px;
-        padding: 0.75rem 2rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        border-radius: 4px;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
     }
     
     .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-    }
-    
-    /* Sidebar styling */
-    .css-1d391kg {
-        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        background: #343a40;
     }
     
     /* Tab styling */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+    .stTabs [data-baseweb="tab"] {
+        background: #f8f9fa;
+        color: #495057;
+        border-radius: 4px;
+        border: 1px solid #dee2e6;
     }
     
-    .stTabs [data-baseweb="tab"] {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    .stTabs [data-baseweb="tab"][aria-selected="true"] {
+        background: #495057;
         color: white;
-        border-radius: 12px;
-        padding: 0.5rem 1rem;
-        border: none;
     }
     
     /* Metric styling */
     [data-testid="metric-container"] {
-        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
-        border: 1px solid rgba(255,255,255,0.2);
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
         padding: 1rem;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border-radius: 6px;
     }
     
     /* File uploader styling */
     .uploadedFile {
-        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-        border-radius: 10px;
+        background: #e9ecef;
+        border-radius: 6px;
         padding: 1rem;
     }
     
-    /* Success/Info/Warning message styling */
+    /* Message styling */
     .stSuccess {
-        background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
-        border-radius: 10px;
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        border-radius: 6px;
     }
     
     .stInfo {
-        background: linear-gradient(135deg, #3498db 0%, #85c1e9 100%);
-        border-radius: 10px;
+        background: #d1ecf1;
+        border: 1px solid #bee5eb;
+        color: #0c5460;
+        border-radius: 6px;
     }
     
     .stWarning {
-        background: linear-gradient(135deg, #f39c12 0%, #f7dc6f 100%);
-        border-radius: 10px;
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        color: #856404;
+        border-radius: 6px;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -193,48 +167,47 @@ def main():
         show_insights_page()
 
 def show_home_page():
-    # Hero section with animated gradient
+    # Hero section with minimal design
     st.markdown("""
     <div class="hero-section">
-        <h1 style="font-size: 3rem; margin-bottom: 1rem;">📊 Social Media Sentiment Analysis</h1>
-        <h3 style="margin-bottom: 2rem; opacity: 0.9;">Transform your social media data into actionable insights with AI-powered sentiment analysis</h3>
-        <div class="progress-bar"></div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">📊 Social Media Sentiment Analysis</h1>
+        <h3 style="margin-bottom: 1rem; opacity: 0.9; font-weight: normal;">Transform your social media data into actionable insights with AI-powered sentiment analysis</h3>
     </div>
     """, unsafe_allow_html=True)
     
-    # Feature highlights with interactive cards
-    st.markdown("### ✨ Key Features")
+    # Feature highlights with minimal cards
+    st.markdown("### Key Features")
     
     col1, col2, col3 = st.columns(3)
     
     with col1:
         st.markdown("""
         <div class="feature-card">
-            <h4>🚀 Instant Analysis</h4>
-            <p>Upload your CSV and get sentiment analysis in seconds</p>
+            <h4 style="color: #495057; margin-bottom: 1rem;">🚀 Instant Analysis</h4>
+            <p style="color: #6c757d; margin: 0;">Upload your CSV and get sentiment analysis in seconds</p>
         </div>
         """, unsafe_allow_html=True)
     
     with col2:
         st.markdown("""
         <div class="feature-card">
-            <h4>📈 Interactive Visualizations</h4>
-            <p>Beautiful charts and graphs to understand your data</p>
+            <h4 style="color: #495057; margin-bottom: 1rem;">📈 Interactive Visualizations</h4>
+            <p style="color: #6c757d; margin: 0;">Beautiful charts and graphs to understand your data</p>
         </div>
         """, unsafe_allow_html=True)
     
     with col3:
         st.markdown("""
         <div class="feature-card">
-            <h4>💡 Smart Insights</h4>
-            <p>AI-powered recommendations for content strategy</p>
+            <h4 style="color: #495057; margin-bottom: 1rem;">💡 Smart Insights</h4>
+            <p style="color: #6c757d; margin: 0;">AI-powered recommendations for content strategy</p>
         </div>
         """, unsafe_allow_html=True)
     
-    # Animated step-by-step process
-    st.markdown("### 🔄 How It Works")
+    # Step-by-step process
+    st.markdown("### How It Works")
     
-    # Create interactive steps with progress indicators
+    # Create simple step cards
     steps = [
         {"icon": "📤", "title": "Upload Dataset", "desc": "Upload your CSV file containing social media posts"},
         {"icon": "🧹", "title": "Data Preprocessing", "desc": "Automatic handling of missing values, outliers, and data formatting"},
@@ -244,23 +217,22 @@ def show_home_page():
         {"icon": "💭", "title": "Recommendations", "desc": "Get actionable insights for content strategy"}
     ]
     
-    # Create animated step cards
+    # Create simple step cards
     for i, step in enumerate(steps):
         col1, col2 = st.columns([1, 4])
         with col1:
             st.markdown(f"""
             <div style="
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                width: 80px;
-                height: 80px;
+                background: #6c757d;
+                width: 60px;
+                height: 60px;
                 border-radius: 50%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 2rem;
+                font-size: 1.5rem;
                 color: white;
                 margin: 1rem auto;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             ">
                 {step['icon']}
             </div>
@@ -269,41 +241,36 @@ def show_home_page():
         with col2:
             st.markdown(f"""
             <div style="
-                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                background: #f8f9fa;
+                border: 1px solid #dee2e6;
                 padding: 1.5rem;
-                border-radius: 12px;
+                border-radius: 8px;
                 margin: 1rem 0;
-                color: white;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             ">
-                <h4 style="margin: 0 0 0.5rem 0;">{i+1}. {step['title']}</h4>
-                <p style="margin: 0; opacity: 0.9;">{step['desc']}</p>
+                <h4 style="margin: 0 0 0.5rem 0; color: #495057;">{i+1}. {step['title']}</h4>
+                <p style="margin: 0; color: #6c757d;">{step['desc']}</p>
             </div>
             """, unsafe_allow_html=True)
     
-    # Who uses this app section with enhanced cards
-    st.markdown("### 👥 Who Uses This Tool?")
+    # Who uses this tool section
+    st.markdown("### Who Uses This Tool?")
     
     users = [
         {
             "title": "📱 Social Media Managers",
-            "items": ["Track brand sentiment", "Monitor engagement", "Plan content strategy"],
-            "gradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+            "items": ["Track brand sentiment", "Monitor engagement", "Plan content strategy"]
         },
         {
             "title": "🌟 Influencers", 
-            "items": ["Analyze audience reactions", "Optimize content topics", "Improve engagement rates"],
-            "gradient": "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+            "items": ["Analyze audience reactions", "Optimize content topics", "Improve engagement rates"]
         },
         {
             "title": "📊 Digital Marketers",
-            "items": ["Campaign performance", "Audience insights", "ROI optimization"],
-            "gradient": "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+            "items": ["Campaign performance", "Audience insights", "ROI optimization"]
         },
         {
             "title": "✍️ Content Creators",
-            "items": ["Content effectiveness", "Audience preferences", "Growth strategies"],
-            "gradient": "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+            "items": ["Content effectiveness", "Audience preferences", "Growth strategies"]
         }
     ]
     
@@ -311,19 +278,18 @@ def show_home_page():
     
     for i, user in enumerate(users):
         with col1 if i % 2 == 0 else col2:
-            items_html = "".join([f"<li>{item}</li>" for item in user['items']])
+            items_html = "".join([f"<li style='margin: 0.3rem 0;'>{item}</li>" for item in user['items']])
             st.markdown(f"""
             <div style="
-                background: {user['gradient']};
-                padding: 2rem;
-                border-radius: 15px;
+                background: #ffffff;
+                border: 1px solid #dee2e6;
+                padding: 1.5rem;
+                border-radius: 8px;
                 margin: 1rem 0;
-                color: white;
-                box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-                transition: transform 0.3s ease;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             ">
-                <h4 style="margin: 0 0 1rem 0; font-size: 1.3rem;">{user['title']}</h4>
-                <ul style="margin: 0; padding-left: 1.5rem;">
+                <h4 style="margin: 0 0 1rem 0; color: #495057;">{user['title']}</h4>
+                <ul style="margin: 0; padding-left: 1.5rem; color: #6c757d;">
                     {items_html}
                 </ul>
             </div>
@@ -335,28 +301,20 @@ def show_home_page():
     with col2:
         st.markdown("""
         <div style="text-align: center; padding: 2rem;">
-            <h3 style="color: #667eea;">Ready to get started?</h3>
-            <p style="font-size: 1.1rem; color: #666;">Upload your social media data and discover insights that can transform your content strategy!</p>
+            <h3 style="color: #495057;">Ready to get started?</h3>
+            <p style="font-size: 1.1rem; color: #6c757d;">Upload your social media data and discover insights that can transform your content strategy!</p>
         </div>
         """, unsafe_allow_html=True)
         
-        if st.button("🚀 Start Analysis", type="primary", use_container_width=True):
-            st.balloons()
+        if st.button("Start Analysis", type="primary", use_container_width=True):
             st.success("Navigate to the 'Dataset Upload' tab to begin!")
 
 def show_upload_page():
-    # Enhanced header with progress indicator
+    # Header with minimal design
     st.markdown("""
-    <div style="
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2rem;
-        border-radius: 15px;
-        color: white;
-        text-align: center;
-        margin-bottom: 2rem;
-    ">
+    <div class="hero-section">
         <h2 style="margin: 0;">📁 Dataset Upload & Processing</h2>
-        <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Upload your social media data and let AI do the magic!</p>
+        <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Upload your social media data for sentiment analysis</p>
     </div>
     """, unsafe_allow_html=True)
     
@@ -368,16 +326,16 @@ def show_upload_page():
     else:
         step = 3
     
-    # Progress bar
+    # Progress bar with minimal design
     progress_html = f"""
     <div style="margin: 2rem 0;">
         <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-            <span style="color: {'#667eea' if step >= 1 else '#ccc'}; font-weight: bold;">1. Upload File</span>
-            <span style="color: {'#667eea' if step >= 2 else '#ccc'}; font-weight: bold;">2. Process Data</span>
-            <span style="color: {'#667eea' if step >= 3 else '#ccc'}; font-weight: bold;">3. Analyze Sentiment</span>
+            <span style="color: {'#495057' if step >= 1 else '#adb5bd'}; font-weight: bold;">1. Upload File</span>
+            <span style="color: {'#495057' if step >= 2 else '#adb5bd'}; font-weight: bold;">2. Process Data</span>
+            <span style="color: {'#495057' if step >= 3 else '#adb5bd'}; font-weight: bold;">3. Analyze Sentiment</span>
         </div>
-        <div style="background: #e0e0e0; height: 8px; border-radius: 4px;">
-            <div style="background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; width: {(step/3)*100}%; border-radius: 4px; transition: width 0.5s ease;"></div>
+        <div style="background: #e9ecef; height: 6px; border-radius: 3px;">
+            <div style="background: #6c757d; height: 100%; width: {(step/3)*100}%; border-radius: 3px; transition: width 0.3s ease;"></div>
         </div>
     </div>
     """
@@ -521,8 +479,7 @@ def show_upload_page():
                     progress_bar.empty()
                     status_text.empty()
                     
-                    # Show success with confetti
-                    st.balloons()
+                    # Show success
                     st.success("Data preprocessing completed successfully!")
                     
                     # Show preprocessing summary in an attractive format
@@ -640,8 +597,7 @@ def show_upload_page():
                     progress_bar.empty()
                     status_text.empty()
                     
-                    # Show success with celebration
-                    st.balloons()
+                    # Show success
                     st.success("Sentiment analysis completed successfully!")
                     
                     # Enhanced results display
