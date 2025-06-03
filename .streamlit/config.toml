@@ -4,4 +4,8 @@ address = "0.0.0.0"
 port = 5000
 
 [theme]
-base = "light"
+primaryColor = "#FF6B6B"
+backgroundColor = "#F8F9FA"
+secondaryBackgroundColor = "#E9ECEF"
+textColor = "#343A40"
+font = "sans serif"
