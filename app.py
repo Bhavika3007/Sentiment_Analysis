@@ -913,55 +913,212 @@ def show_insights_page():
     insights_generator = InsightsGenerator()
     insights = insights_generator.generate_insights(df, text_column)
     
-    # Overview insights
-    st.subheader("🔍 Key Insights")
+    # Enhanced key insights with animated cards
+    st.markdown("### 🔍 Key Insights")
     
-    for insight in insights['overview']:
-        st.info(insight)
+    # Overview insights in colorful cards
+    for i, insight in enumerate(insights['overview']):
+        gradient = [
+            "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+            "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+            "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+        ][i % 4]
+        
+        st.markdown(f"""
+        <div style="
+            background: {gradient};
+            padding: 1.5rem;
+            border-radius: 12px;
+            color: white;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid rgba(255,255,255,0.3);
+        ">
+            <h4 style="margin: 0 0 0.5rem 0; display: flex; align-items: center;">
+                <span style="margin-right: 0.5rem;">💡</span> Insight {i+1}
+            </h4>
+            <p style="margin: 0; font-size: 1rem; line-height: 1.5;">{insight}</p>
+        </div>
+        """, unsafe_allow_html=True)
     
-    for insight in insights['content_analysis']:
-        st.info(insight)
+    # Content analysis insights
+    for i, insight in enumerate(insights['content_analysis']):
+        gradient = [
+            "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)",
+            "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)",
+            "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)"
+        ][i % 3]
+        
+        st.markdown(f"""
+        <div style="
+            background: {gradient};
+            padding: 1.5rem;
+            border-radius: 12px;
+            color: #333;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        ">
+            <h4 style="margin: 0 0 0.5rem 0; display: flex; align-items: center; color: #333;">
+                <span style="margin-right: 0.5rem;">📊</span> Content Analysis
+            </h4>
+            <p style="margin: 0; font-size: 1rem; line-height: 1.5;">{insight}</p>
+        </div>
+        """, unsafe_allow_html=True)
     
-    # Recommendations
+    # Enhanced recommendations section
+    st.markdown("### 📋 Actionable Recommendations")
+    
     col1, col2 = st.columns(2)
     
     with col1:
-        st.subheader("✅ Do More Of:")
-        for rec in insights['positive_recommendations']:
-            st.success(f"• {rec}")
+        st.markdown("""
+        <div style="
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        ">
+            <h3 style="margin: 0 0 1rem 0; color: white; text-align: center;">✅ Do More Of</h3>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        for i, rec in enumerate(insights['positive_recommendations']):
+            st.markdown(f"""
+            <div style="
+                background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+                padding: 1rem;
+                border-radius: 10px;
+                margin: 0.5rem 0;
+                border-left: 4px solid #56ab2f;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            ">
+                <p style="margin: 0; color: #2d5016; font-weight: 500;">• {rec}</p>
+            </div>
+            """, unsafe_allow_html=True)
     
     with col2:
-        st.subheader("⚠️ Consider Avoiding:")
-        for rec in insights['negative_recommendations']:
-            st.warning(f"• {rec}")
+        st.markdown("""
+        <div style="
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa726 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        ">
+            <h3 style="margin: 0 0 1rem 0; color: white; text-align: center;">⚠️ Consider Avoiding</h3>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        for i, rec in enumerate(insights['negative_recommendations']):
+            st.markdown(f"""
+            <div style="
+                background: linear-gradient(135deg, #ffcccb 0%, #ffe4e1 100%);
+                padding: 1rem;
+                border-radius: 10px;
+                margin: 0.5rem 0;
+                border-left: 4px solid #ff6b6b;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            ">
+                <p style="margin: 0; color: #8b0000; font-weight: 500;">• {rec}</p>
+            </div>
+            """, unsafe_allow_html=True)
     
-    # Strategic recommendations
-    st.subheader("🎯 Strategic Recommendations")
+    # Enhanced strategic recommendations
+    st.markdown("### 🎯 Strategic Action Plan")
     
     strategies = insights_generator.generate_strategies(df)
     
-    for strategy in strategies:
-        with st.expander(f"📋 {strategy['title']}"):
-            st.write(f"**Goal:** {strategy['goal']}")
-            st.write(f"**Action:** {strategy['action']}")
-            st.write(f"**Expected Outcome:** {strategy['outcome']}")
-    
-    # Generate downloadable report
-    st.subheader("📄 Download Report")
-    
-    if st.button("Generate Report", type="primary"):
-        report_text = insights_generator.generate_report(df, insights)
+    for i, strategy in enumerate(strategies):
+        gradient = [
+            "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+            "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+            "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+        ][i % 4]
         
-        st.download_button(
-            label="📥 Download Full Report",
-            data=report_text,
-            file_name=f"sentiment_analysis_report_{pd.Timestamp.now().strftime('%Y%m%d_%H%M%S')}.txt",
-            mime="text/plain"
-        )
+        with st.expander(f"📋 {strategy['title']}", expanded=False):
+            st.markdown(f"""
+            <div style="
+                background: {gradient};
+                padding: 2rem;
+                border-radius: 12px;
+                color: white;
+                margin: 1rem 0;
+            ">
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="margin: 0 0 0.5rem 0; display: flex; align-items: center;">
+                        <span style="margin-right: 0.5rem;">🎯</span> Goal
+                    </h4>
+                    <p style="margin: 0; font-size: 1.1rem; opacity: 0.9;">{strategy['goal']}</p>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="margin: 0 0 0.5rem 0; display: flex; align-items: center;">
+                        <span style="margin-right: 0.5rem;">🚀</span> Action Plan
+                    </h4>
+                    <p style="margin: 0; font-size: 1.1rem; opacity: 0.9;">{strategy['action']}</p>
+                </div>
+                
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0; display: flex; align-items: center;">
+                        <span style="margin-right: 0.5rem;">📈</span> Expected Outcome
+                    </h4>
+                    <p style="margin: 0; font-size: 1.1rem; opacity: 0.9;">{strategy['outcome']}</p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+    
+    # Enhanced report generation section
+    st.markdown("### 📄 Generate Comprehensive Report")
+    
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        st.markdown("""
+        <div style="
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            margin: 1rem 0;
+        ">
+            <h4 style="margin: 0 0 1rem 0;">📊 Professional Analysis Report</h4>
+            <p style="margin: 0; opacity: 0.9;">Download a comprehensive report with all insights, recommendations, and data analysis</p>
+        </div>
+        """, unsafe_allow_html=True)
         
-        # Show report preview
-        with st.expander("📖 Report Preview"):
-            st.text(report_text)
+        if st.button("🚀 Generate Report", type="primary", use_container_width=True):
+            with st.spinner("Generating comprehensive report..."):
+                time.sleep(1)  # Brief pause for UX
+                report_text = insights_generator.generate_report(df, insights)
+                
+                st.balloons()
+                st.success("Report generated successfully!")
+                
+                st.download_button(
+                    label="📥 Download Full Report",
+                    data=report_text,
+                    file_name=f"sentiment_analysis_report_{pd.Timestamp.now().strftime('%Y%m%d_%H%M%S')}.txt",
+                    mime="text/plain",
+                    use_container_width=True
+                )
+                
+                # Enhanced report preview
+                with st.expander("📖 Report Preview", expanded=True):
+                    st.markdown("""
+                    <div style="
+                        background: #f8f9fa;
+                        padding: 1.5rem;
+                        border-radius: 10px;
+                        border: 1px solid #dee2e6;
+                        font-family: monospace;
+                        max-height: 400px;
+                        overflow-y: auto;
+                    ">
+                    """, unsafe_allow_html=True)
+                    st.text(report_text)
+                    st.markdown("</div>", unsafe_allow_html=True)
 
 if __name__ == "__main__":
     main()
