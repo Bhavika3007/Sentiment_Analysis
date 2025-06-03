@@ -1,0 +1,96 @@
+🔍 Project Title:
+Social Media Post Tracking & Sentiment Analysis Using Python, VADER & Streamlit
+
+🎯 Objective:
+To build a Streamlit web application that allows users to upload social media datasets, perform sentiment analysis using VADER, visualize results, and receive personalized content recommendations.
+
+🛠️ Tech Stack:
+Frontend & UI: Streamlit
+
+Backend/Data Handling: Python (Pandas, NumPy, datetime)
+
+NLP: VADER Sentiment Analyzer (from nltk.sentiment.vader)
+
+Visualization: Matplotlib, Seaborn, Plotly
+
+Deployment: Replit or Streamlit Cloud
+
+📄 Website Pages (Streamlit Tabs or Sidebar Navigation):
+1. Home Page
+Display a flowchart showing how the system works:
+
+Steps to include:
+
+Upload dataset
+
+Data preprocessing
+
+User selects a column
+
+Sentiment analysis using VADER
+
+Result visualization
+
+Content recommendations
+
+Section titled "Who Uses This App?"
+
+Social Media Managers
+
+Influencers
+
+Digital Marketers
+
+Content Creators
+
+2. Dataset Upload & Processing
+Upload CSV file via Streamlit file uploader
+
+Backend should:
+
+Handle missing values (drop or fill with mode/mean)
+
+Handle outliers (e.g., using IQR method)
+
+Perform feature selection (e.g., remove low-variance or irrelevant columns)
+
+Convert date-like columns from object/numeric to datetime format
+
+Let the user select the text column for sentiment analysis
+
+3. Sentiment Analysis & Visualizations
+Apply VADER sentiment analysis on the selected column
+
+Generate:
+
+Pie chart showing sentiment distribution (positive/neutral/negative)
+
+Bar graph comparing sentiment scores
+
+Time-series graph if date column is available
+
+Optional: Word clouds for positive and negative words
+
+4. Insights & Recommendations
+Show insights like:
+
+"Most positive posts are about X"
+
+"Negative trends appear around topics like Y"
+
+Give recommendations:
+
+✅ “Post more about [topics] to increase likes and followers.”
+
+⚠️ “Avoid posting about [topics] that receive negative sentiment.”
+
+✅ Core Features Summary:
+All-in-one app built with Streamlit
+
+Flowchart explanation and user guide
+
+Dataset upload and automated preprocessing
+
+Interactive column selection and sentiment analysis
+
+Graphical insights and content recommendations
