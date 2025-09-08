@@ -1049,7 +1049,6 @@ def show_insights_page():
                 time.sleep(1)  # Brief pause for UX
                 report_text = insights_generator.generate_report(df, insights)
                 
-                st.balloons()
                 st.success("Report generated successfully!")
                 
                 st.download_button(
